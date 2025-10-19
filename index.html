@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Reminder System</title>
+    <link rel="stylesheet" href="email.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Email Reminder System</h2>
+        <form id="reminderForm">
+            <label for="email">Recipient Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="subject">Subject:</label>
+            <input type="text" id="subject" name="subject" required>
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+
+            <label for="time">Send After (seconds):</label>
+            <input type="number" id="time" name="time" min="1" required>
+
+            <button type="submit">Schedule Reminder</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById("reminderForm");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            // Collect form data
+            const email = document.getElementById("email").value;
+            const subject = document.getElementById("subject").value;
+            const message = document.getElementById("message").value;
+            const time = document.getElementById("time").value;
+
+            // Store data temporarily
+            localStorage.setItem("reminderData", JSON.stringify({
+                email, subject, message, time
+            }));
+
+            // Redirect to success page
+            window.location.href = "reminder_success.html";
+        });
+    </script>
+</body>
+</html>
